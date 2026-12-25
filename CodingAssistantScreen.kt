@@ -175,9 +175,11 @@ fun CodingAssistantScreen(
                     AndroidView(
                         factory = { ctx ->
                             WebView(ctx).apply {
-                                settings.javaScriptEnabled = true
-                                settings.allowFileAccess = false
-                                settings.allowContentAccess = false
+                                settings.apply {
+                                    setJavaScriptEnabled(true)
+                                    setAllowFileAccess(false)
+                                    setAllowContentAccess(false)
+                                }
                                 loadDataWithBaseURL(null, extractedHtml, "text/html", "UTF-8", null)
                             }
                         },
