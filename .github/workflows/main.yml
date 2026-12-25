@@ -1,4 +1,4 @@
-
+concurrency: 
 on:
   push:
     branches: [ "main" ]
@@ -12,6 +12,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: android
+          cache: gradle
       - name: Build with Gradle
         run: ./gradlew build
