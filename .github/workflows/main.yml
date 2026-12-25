@@ -19,6 +19,77 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Arrange uploaded flat files into Android folders
+        run: |
+          if [ ! -f app/build.gradle.kts ] && [ -f build.gradle.kts ]; then
+            mkdir -p 'app'
+            mkdir -p 'app/src/main'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ai'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/audio'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/data'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/live'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/service'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/tools'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/chat'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/components'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/home'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/settings'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/theme'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/tools'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/ui/voice'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/utils'
+            mkdir -p 'app/src/main/java/com/jarvis/assistant/wake'
+            mkdir -p 'app/src/main/res/drawable'
+            mkdir -p 'app/src/main/res/mipmap-anydpi-v26'
+            mkdir -p 'app/src/main/res/values'
+            mkdir -p 'app/src/main/res/xml'
+            [ -f 'build.gradle.kts' ] && mv 'build.gradle.kts' 'app/build.gradle.kts' || true
+            [ -f 'build.gradle (1).kts' ] && mv 'build.gradle (1).kts' 'build.gradle.kts' || true
+            [ -f 'proguard-rules.pro' ] && mv 'proguard-rules.pro' 'app/proguard-rules.pro' || true
+            [ -f 'AndroidManifest.xml' ] && mv 'AndroidManifest.xml' 'app/src/main/AndroidManifest.xml' || true
+            [ -f 'MainActivity.kt' ] && mv 'MainActivity.kt' 'app/src/main/java/com/jarvis/assistant/MainActivity.kt' || true
+            [ -f 'GeminiApiClient.kt' ] && mv 'GeminiApiClient.kt' 'app/src/main/java/com/jarvis/assistant/ai/GeminiApiClient.kt' || true
+            [ -f 'MicRecorder.kt' ] && mv 'MicRecorder.kt' 'app/src/main/java/com/jarvis/assistant/audio/MicRecorder.kt' || true
+            [ -f 'PcmPlayer.kt' ] && mv 'PcmPlayer.kt' 'app/src/main/java/com/jarvis/assistant/audio/PcmPlayer.kt' || true
+            [ -f 'SpeechRecognizerManager.kt' ] && mv 'SpeechRecognizerManager.kt' 'app/src/main/java/com/jarvis/assistant/audio/SpeechRecognizerManager.kt' || true
+            [ -f 'TtsManager.kt' ] && mv 'TtsManager.kt' 'app/src/main/java/com/jarvis/assistant/audio/TtsManager.kt' || true
+            [ -f 'ConversationStore.kt' ] && mv 'ConversationStore.kt' 'app/src/main/java/com/jarvis/assistant/data/ConversationStore.kt' || true
+            [ -f 'JarvisConstants.kt' ] && mv 'JarvisConstants.kt' 'app/src/main/java/com/jarvis/assistant/data/JarvisConstants.kt' || true
+            [ -f 'JarvisPreferences.kt' ] && mv 'JarvisPreferences.kt' 'app/src/main/java/com/jarvis/assistant/data/JarvisPreferences.kt' || true
+            [ -f 'GeminiLiveClient.kt' ] && mv 'GeminiLiveClient.kt' 'app/src/main/java/com/jarvis/assistant/live/GeminiLiveClient.kt' || true
+            [ -f 'PromptBuilder.kt' ] && mv 'PromptBuilder.kt' 'app/src/main/java/com/jarvis/assistant/live/PromptBuilder.kt' || true
+            [ -f 'ToolDeclarations.kt' ] && mv 'ToolDeclarations.kt' 'app/src/main/java/com/jarvis/assistant/live/ToolDeclarations.kt' || true
+            [ -f 'JarvisAccessibilityService.kt' ] && mv 'JarvisAccessibilityService.kt' 'app/src/main/java/com/jarvis/assistant/service/JarvisAccessibilityService.kt' || true
+            [ -f 'JarvisController.kt' ] && mv 'JarvisController.kt' 'app/src/main/java/com/jarvis/assistant/service/JarvisController.kt' || true
+            [ -f 'JarvisForegroundService.kt' ] && mv 'JarvisForegroundService.kt' 'app/src/main/java/com/jarvis/assistant/service/JarvisForegroundService.kt' || true
+            [ -f 'JarvisNotificationListener.kt' ] && mv 'JarvisNotificationListener.kt' 'app/src/main/java/com/jarvis/assistant/service/JarvisNotificationListener.kt' || true
+            [ -f 'BlockedApps.kt' ] && mv 'BlockedApps.kt' 'app/src/main/java/com/jarvis/assistant/tools/BlockedApps.kt' || true
+            [ -f 'DeviceTools.kt' ] && mv 'DeviceTools.kt' 'app/src/main/java/com/jarvis/assistant/tools/DeviceTools.kt' || true
+            [ -f 'ScreenInspector.kt' ] && mv 'ScreenInspector.kt' 'app/src/main/java/com/jarvis/assistant/tools/ScreenInspector.kt' || true
+            [ -f 'ToolDispatcher.kt' ] && mv 'ToolDispatcher.kt' 'app/src/main/java/com/jarvis/assistant/tools/ToolDispatcher.kt' || true
+            [ -f 'ChatScreen.kt' ] && mv 'ChatScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/chat/ChatScreen.kt' || true
+            [ -f 'GlassComponents.kt' ] && mv 'GlassComponents.kt' 'app/src/main/java/com/jarvis/assistant/ui/components/GlassComponents.kt' || true
+            [ -f 'JarvisOrb.kt' ] && mv 'JarvisOrb.kt' 'app/src/main/java/com/jarvis/assistant/ui/components/JarvisOrb.kt' || true
+            [ -f 'HomeScreen.kt' ] && mv 'HomeScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/home/HomeScreen.kt' || true
+            [ -f 'PermissionManagerScreen.kt' ] && mv 'PermissionManagerScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/settings/PermissionManagerScreen.kt' || true
+            [ -f 'SettingsScreen.kt' ] && mv 'SettingsScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/settings/SettingsScreen.kt' || true
+            [ -f 'JarvisTheme.kt' ] && mv 'JarvisTheme.kt' 'app/src/main/java/com/jarvis/assistant/ui/theme/JarvisTheme.kt' || true
+            [ -f 'CodingAssistantScreen.kt' ] && mv 'CodingAssistantScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/tools/CodingAssistantScreen.kt' || true
+            [ -f 'ImageGeneratorScreen.kt' ] && mv 'ImageGeneratorScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/tools/ImageGeneratorScreen.kt' || true
+            [ -f 'VideoGeneratorScreen.kt' ] && mv 'VideoGeneratorScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/tools/VideoGeneratorScreen.kt' || true
+            [ -f 'VoiceAssistantScreen.kt' ] && mv 'VoiceAssistantScreen.kt' 'app/src/main/java/com/jarvis/assistant/ui/voice/VoiceAssistantScreen.kt' || true
+            [ -f 'MediaStoreHelper.kt' ] && mv 'MediaStoreHelper.kt' 'app/src/main/java/com/jarvis/assistant/utils/MediaStoreHelper.kt' || true
+            [ -f 'WakeWordEngine.kt' ] && mv 'WakeWordEngine.kt' 'app/src/main/java/com/jarvis/assistant/wake/WakeWordEngine.kt' || true
+            [ -f 'ic_launcher_foreground.xml' ] && mv 'ic_launcher_foreground.xml' 'app/src/main/res/drawable/ic_launcher_foreground.xml' || true
+            [ -f 'ic_launcher.xml' ] && mv 'ic_launcher.xml' 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml' || true
+            [ -f 'ic_launcher_round.xml' ] && mv 'ic_launcher_round.xml' 'app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml' || true
+            [ -f 'strings.xml' ] && mv 'strings.xml' 'app/src/main/res/values/strings.xml' || true
+            [ -f 'themes.xml' ] && mv 'themes.xml' 'app/src/main/res/values/themes.xml' || true
+            [ -f 'accessibility_service_config.xml' ] && mv 'accessibility_service_config.xml' 'app/src/main/res/xml/accessibility_service_config.xml' || true
+            [ -f 'file_paths.xml' ] && mv 'file_paths.xml' 'app/src/main/res/xml/file_paths.xml' || true
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
