@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JARVIS</string>
+    <string name="accessibility_service_label">JARVIS Phone Control</string>
+    <string name="accessibility_service_description">Allows JARVIS to read visible screen labels and perform tap, scroll, or typing actions only when you explicitly ask. Banking, UPI, payment, wallet, and password apps are blocked for your safety.</string>
+    <string name="notification_listener_label">JARVIS Notification Reader</string>
+</resources>
